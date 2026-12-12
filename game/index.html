@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firefly Hollow — The Lantern Keeper's Labyrinth</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage-wrap">
+    <canvas id="stage" width="880" height="640"></canvas>
+    <div id="toast" aria-live="polite"></div>
+    <div id="overlay"></div>
+  </main>
+  <aside id="sidebar">
+    <header id="brand">
+      <h1>Firefly Hollow</h1>
+      <p>The Lantern Keeper's Labyrinth</p>
+    </header>
+    <section id="run-stats" aria-label="Run statistics">
+      <div class="stat wide">
+        <span class="stat-label" id="level-label">Level 1 · Firefly Gate</span>
+        <span class="stat-value" id="timer-value">00:00.0</span>
+        <span class="stat-sub" id="par-label">par 0:45 · beat it for bonus</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Steps</span>
+        <span class="stat-value" id="steps-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Fireflies</span>
+        <span class="stat-value" id="fireflies-value">0 / 0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Brass keys</span>
+        <span class="stat-value" id="keys-value">0</span>
+      </div>
+    </section>
+    <section id="tools" aria-label="Keeper tools">
+      <button class="tool" id="tool-thread" type="button">
+        <span class="tool-key">T</span>
+        <span class="tool-name">Glow thread</span>
+        <span class="tool-count" id="thread-count">6</span>
+      </button>
+      <button class="tool" id="tool-compass" type="button">
+        <span class="tool-key">C</span>
+        <span class="tool-name">Compass ping</span>
+        <span class="tool-count" id="compass-count">3</span>
+      </button>
+      <button class="tool" id="tool-flare" type="button">
+        <span class="tool-key">F</span>
+        <span class="tool-name">Lantern flare</span>
+        <span class="tool-count" id="flare-count">2</span>
+      </button>
+      <div id="stamina-row">
+        <span>Sprint stamina</span>
+        <div id="stamina-track"><div id="stamina-fill"></div></div>
+      </div>
+    </section>
+    <section id="map-panel" aria-label="Exploration map">
+      <div id="map-heading">
+        <span>Hollow map</span>
+        <span id="map-percent">0% explored</span>
+      </div>
+      <canvas id="minimap" width="336" height="184"></canvas>
+      <div id="map-legend">
+        <span><i class="dot dot-you"></i>You</span>
+        <span><i class="dot dot-exit"></i>Golden gate</span>
+        <span><i class="dot dot-key"></i>Key</span>
+        <span><i class="dot dot-owl"></i>Owl warden</span>
+      </div>
+    </section>
+    <footer id="controls-hint">
+      <p><b>WASD / arrows</b> walk · <b>Shift</b> sprint (owls hear it)</p>
+      <p><b>Click</b> a corridor to walk there · <b>P</b> pause · <b>R</b> restart · <b>M</b> mute</p>
+      <p class="goal">Reach the <b class="gold">golden gate</b>. Dead ends hide fireflies — and thorns.</p>
+    </footer>
+  </aside>
+</div>
+<script type="module" src="src/main-game.js"></script>
+</body>
+</html>
